@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const insight_controller_1 = require("../controllers/insight.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticate);
+router.get('/', insight_controller_1.getInsights);
+router.post('/generate', insight_controller_1.generateInsight);
+router.delete('/:id', insight_controller_1.deleteInsight);
+exports.default = router;

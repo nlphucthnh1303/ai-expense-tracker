@@ -1,0 +1,14 @@
+{
+  "name": "ai-expense-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm --prefix back-end run dev",
+    "dev:frontend": "npm --prefix front-end run dev",
+    "install:all": "npm install && npm --prefix back-end install && npm --prefix front-end install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

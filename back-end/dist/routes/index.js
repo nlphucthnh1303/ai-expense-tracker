@@ -1,0 +1,20 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_routes_1 = __importDefault(require("./auth.routes"));
+const category_routes_1 = __importDefault(require("./category.routes"));
+const transaction_routes_1 = __importDefault(require("./transaction.routes"));
+const budget_routes_1 = __importDefault(require("./budget.routes"));
+const insight_routes_1 = __importDefault(require("./insight.routes"));
+const dashboard_routes_1 = __importDefault(require("./dashboard.routes"));
+const router = (0, express_1.Router)();
+router.use('/auth', auth_routes_1.default);
+router.use('/categories', category_routes_1.default);
+router.use('/transactions', transaction_routes_1.default);
+router.use('/budgets', budget_routes_1.default);
+router.use('/insights', insight_routes_1.default);
+router.use('/dashboard', dashboard_routes_1.default);
+exports.default = router;
