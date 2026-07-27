@@ -8,6 +8,7 @@ import dashboardRoutes from './dashboard.routes';
 import notificationRoutes from './notification.routes';
 import currencyRoutes from './currency.routes';
 import preferenceRoutes from './preference.routes';
+import menuRoutes from './menu.routes';
 
 const router = Router();
 
@@ -20,5 +21,6 @@ router.use('/dashboard', dashboardRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/currencies', currencyRoutes);
 router.use('/user/preferences', preferenceRoutes);
+router.use('/menu', menuRoutes);
 
 export default router;

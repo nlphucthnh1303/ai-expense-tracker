@@ -59,7 +59,8 @@ export const ModelName = {
   Notification: 'Notification',
   Currency: 'Currency',
   ExchangeRate: 'ExchangeRate',
-  UserPreference: 'UserPreference'
+  UserPreference: 'UserPreference',
+  MenuItem: 'MenuItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -203,6 +204,22 @@ export const UserPreferenceScalarFieldEnum = {
 } as const
 
 export type UserPreferenceScalarFieldEnum = (typeof UserPreferenceScalarFieldEnum)[keyof typeof UserPreferenceScalarFieldEnum]
+
+
+export const MenuItemScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  path: 'path',
+  icon: 'icon',
+  order: 'order',
+  isActive: 'isActive',
+  parentId: 'parentId',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MenuItemScalarFieldEnum = (typeof MenuItemScalarFieldEnum)[keyof typeof MenuItemScalarFieldEnum]
 
 
 export const SortOrder = {

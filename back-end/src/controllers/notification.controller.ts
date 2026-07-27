@@ -66,7 +66,7 @@ export const markAsRead = async (req: AuthRequest, res: Response): Promise<void>
     }
     
     const notification = await prisma.notification.findFirst({
-        where: { id, userId }
+        where: { id: id as string, userId }
     });
     
     if (!notification) {
@@ -75,7 +75,7 @@ export const markAsRead = async (req: AuthRequest, res: Response): Promise<void>
     }
 
     const updated = await prisma.notification.update({
-      where: { id },
+      where: { id: id as string },
       data: { isRead: true }
     });
     res.json(updated);

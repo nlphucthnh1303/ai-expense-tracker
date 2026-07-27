@@ -21,6 +21,7 @@ model User {
   aiInsights   AiInsight[]
   notifications Notification[]
   preference    UserPreference?
+  menuItems     MenuItem[]
 }
 
 enum CategoryType {
@@ -204,3 +205,25 @@ model UserPreference {
 
   @@map("user_preferences")
 }
+
+model MenuItem {
+  id        String     @id @default(uuid())
+  title     String
+  path      String
+  icon      String     @default("Folder")
+  order     Int        @default(0)
+  isActive  Boolean    @default(true)
+  
+  parentId  String?
+  parent    MenuItem?  @relation("SubMenuItems", fields: [parentId], references: [id], onDelete: Cascade)
+  children  MenuItem[] @relation("SubMenuItems")
+
+  userId    String?
+  user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@map("menu_items")
+}
+

@@ -62,3 +62,8 @@ export type ExchangeRate = Prisma.ExchangeRateModel
  * 
  */
 export type UserPreference = Prisma.UserPreferenceModel
+/**
+ * Model MenuItem
+ * 
+ */
+export type MenuItem = Prisma.MenuItemModel
