@@ -44,6 +44,7 @@ export type AiInsightMinAggregateOutputType = {
   userId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  currencyId: string | null
 }
 
 export type AiInsightMaxAggregateOutputType = {
@@ -54,6 +55,7 @@ export type AiInsightMaxAggregateOutputType = {
   userId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  currencyId: string | null
 }
 
 export type AiInsightCountAggregateOutputType = {
@@ -65,6 +67,7 @@ export type AiInsightCountAggregateOutputType = {
   userId: number
   createdAt: number
   updatedAt: number
+  currencyId: number
   _all: number
 }
 
@@ -87,6 +90,7 @@ export type AiInsightMinAggregateInputType = {
   userId?: true
   createdAt?: true
   updatedAt?: true
+  currencyId?: true
 }
 
 export type AiInsightMaxAggregateInputType = {
@@ -97,6 +101,7 @@ export type AiInsightMaxAggregateInputType = {
   userId?: true
   createdAt?: true
   updatedAt?: true
+  currencyId?: true
 }
 
 export type AiInsightCountAggregateInputType = {
@@ -108,6 +113,7 @@ export type AiInsightCountAggregateInputType = {
   userId?: true
   createdAt?: true
   updatedAt?: true
+  currencyId?: true
   _all?: true
 }
 
@@ -206,6 +212,7 @@ export type AiInsightGroupByOutputType = {
   userId: string
   createdAt: Date
   updatedAt: Date
+  currencyId: string | null
   _count: AiInsightCountAggregateOutputType | null
   _avg: AiInsightAvgAggregateOutputType | null
   _sum: AiInsightSumAggregateOutputType | null
@@ -240,7 +247,9 @@ export type AiInsightWhereInput = {
   userId?: Prisma.StringFilter<"AiInsight"> | string
   createdAt?: Prisma.DateTimeFilter<"AiInsight"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AiInsight"> | Date | string
+  currencyId?: Prisma.StringNullableFilter<"AiInsight"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  currency?: Prisma.XOR<Prisma.CurrencyNullableScalarRelationFilter, Prisma.CurrencyWhereInput> | null
 }
 
 export type AiInsightOrderByWithRelationInput = {
@@ -252,7 +261,9 @@ export type AiInsightOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  currencyId?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  currency?: Prisma.CurrencyOrderByWithRelationInput
 }
 
 export type AiInsightWhereUniqueInput = Prisma.AtLeast<{
@@ -267,7 +278,9 @@ export type AiInsightWhereUniqueInput = Prisma.AtLeast<{
   userId?: Prisma.StringFilter<"AiInsight"> | string
   createdAt?: Prisma.DateTimeFilter<"AiInsight"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AiInsight"> | Date | string
+  currencyId?: Prisma.StringNullableFilter<"AiInsight"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  currency?: Prisma.XOR<Prisma.CurrencyNullableScalarRelationFilter, Prisma.CurrencyWhereInput> | null
 }, "id">
 
 export type AiInsightOrderByWithAggregationInput = {
@@ -279,6 +292,7 @@ export type AiInsightOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  currencyId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AiInsightCountOrderByAggregateInput
   _avg?: Prisma.AiInsightAvgOrderByAggregateInput
   _max?: Prisma.AiInsightMaxOrderByAggregateInput
@@ -298,6 +312,7 @@ export type AiInsightScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"AiInsight"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AiInsight"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AiInsight"> | Date | string
+  currencyId?: Prisma.StringNullableWithAggregatesFilter<"AiInsight"> | string | null
 }
 
 export type AiInsightCreateInput = {
@@ -309,6 +324,7 @@ export type AiInsightCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAiInsightsInput
+  currency?: Prisma.CurrencyCreateNestedOneWithoutAiInsightsInput
 }
 
 export type AiInsightUncheckedCreateInput = {
@@ -320,6 +336,7 @@ export type AiInsightUncheckedCreateInput = {
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  currencyId?: string | null
 }
 
 export type AiInsightUpdateInput = {
@@ -331,6 +348,7 @@ export type AiInsightUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAiInsightsNestedInput
+  currency?: Prisma.CurrencyUpdateOneWithoutAiInsightsNestedInput
 }
 
 export type AiInsightUncheckedUpdateInput = {
@@ -342,6 +360,7 @@ export type AiInsightUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AiInsightCreateManyInput = {
@@ -353,6 +372,7 @@ export type AiInsightCreateManyInput = {
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  currencyId?: string | null
 }
 
 export type AiInsightUpdateManyMutationInput = {
@@ -374,6 +394,7 @@ export type AiInsightUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AiInsightListRelationFilter = {
@@ -395,6 +416,7 @@ export type AiInsightCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  currencyId?: Prisma.SortOrder
 }
 
 export type AiInsightAvgOrderByAggregateInput = {
@@ -410,6 +432,7 @@ export type AiInsightMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  currencyId?: Prisma.SortOrder
 }
 
 export type AiInsightMinOrderByAggregateInput = {
@@ -420,6 +443,7 @@ export type AiInsightMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  currencyId?: Prisma.SortOrder
 }
 
 export type AiInsightSumOrderByAggregateInput = {
@@ -481,6 +505,48 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type AiInsightCreateNestedManyWithoutCurrencyInput = {
+  create?: Prisma.XOR<Prisma.AiInsightCreateWithoutCurrencyInput, Prisma.AiInsightUncheckedCreateWithoutCurrencyInput> | Prisma.AiInsightCreateWithoutCurrencyInput[] | Prisma.AiInsightUncheckedCreateWithoutCurrencyInput[]
+  connectOrCreate?: Prisma.AiInsightCreateOrConnectWithoutCurrencyInput | Prisma.AiInsightCreateOrConnectWithoutCurrencyInput[]
+  createMany?: Prisma.AiInsightCreateManyCurrencyInputEnvelope
+  connect?: Prisma.AiInsightWhereUniqueInput | Prisma.AiInsightWhereUniqueInput[]
+}
+
+export type AiInsightUncheckedCreateNestedManyWithoutCurrencyInput = {
+  create?: Prisma.XOR<Prisma.AiInsightCreateWithoutCurrencyInput, Prisma.AiInsightUncheckedCreateWithoutCurrencyInput> | Prisma.AiInsightCreateWithoutCurrencyInput[] | Prisma.AiInsightUncheckedCreateWithoutCurrencyInput[]
+  connectOrCreate?: Prisma.AiInsightCreateOrConnectWithoutCurrencyInput | Prisma.AiInsightCreateOrConnectWithoutCurrencyInput[]
+  createMany?: Prisma.AiInsightCreateManyCurrencyInputEnvelope
+  connect?: Prisma.AiInsightWhereUniqueInput | Prisma.AiInsightWhereUniqueInput[]
+}
+
+export type AiInsightUpdateManyWithoutCurrencyNestedInput = {
+  create?: Prisma.XOR<Prisma.AiInsightCreateWithoutCurrencyInput, Prisma.AiInsightUncheckedCreateWithoutCurrencyInput> | Prisma.AiInsightCreateWithoutCurrencyInput[] | Prisma.AiInsightUncheckedCreateWithoutCurrencyInput[]
+  connectOrCreate?: Prisma.AiInsightCreateOrConnectWithoutCurrencyInput | Prisma.AiInsightCreateOrConnectWithoutCurrencyInput[]
+  upsert?: Prisma.AiInsightUpsertWithWhereUniqueWithoutCurrencyInput | Prisma.AiInsightUpsertWithWhereUniqueWithoutCurrencyInput[]
+  createMany?: Prisma.AiInsightCreateManyCurrencyInputEnvelope
+  set?: Prisma.AiInsightWhereUniqueInput | Prisma.AiInsightWhereUniqueInput[]
+  disconnect?: Prisma.AiInsightWhereUniqueInput | Prisma.AiInsightWhereUniqueInput[]
+  delete?: Prisma.AiInsightWhereUniqueInput | Prisma.AiInsightWhereUniqueInput[]
+  connect?: Prisma.AiInsightWhereUniqueInput | Prisma.AiInsightWhereUniqueInput[]
+  update?: Prisma.AiInsightUpdateWithWhereUniqueWithoutCurrencyInput | Prisma.AiInsightUpdateWithWhereUniqueWithoutCurrencyInput[]
+  updateMany?: Prisma.AiInsightUpdateManyWithWhereWithoutCurrencyInput | Prisma.AiInsightUpdateManyWithWhereWithoutCurrencyInput[]
+  deleteMany?: Prisma.AiInsightScalarWhereInput | Prisma.AiInsightScalarWhereInput[]
+}
+
+export type AiInsightUncheckedUpdateManyWithoutCurrencyNestedInput = {
+  create?: Prisma.XOR<Prisma.AiInsightCreateWithoutCurrencyInput, Prisma.AiInsightUncheckedCreateWithoutCurrencyInput> | Prisma.AiInsightCreateWithoutCurrencyInput[] | Prisma.AiInsightUncheckedCreateWithoutCurrencyInput[]
+  connectOrCreate?: Prisma.AiInsightCreateOrConnectWithoutCurrencyInput | Prisma.AiInsightCreateOrConnectWithoutCurrencyInput[]
+  upsert?: Prisma.AiInsightUpsertWithWhereUniqueWithoutCurrencyInput | Prisma.AiInsightUpsertWithWhereUniqueWithoutCurrencyInput[]
+  createMany?: Prisma.AiInsightCreateManyCurrencyInputEnvelope
+  set?: Prisma.AiInsightWhereUniqueInput | Prisma.AiInsightWhereUniqueInput[]
+  disconnect?: Prisma.AiInsightWhereUniqueInput | Prisma.AiInsightWhereUniqueInput[]
+  delete?: Prisma.AiInsightWhereUniqueInput | Prisma.AiInsightWhereUniqueInput[]
+  connect?: Prisma.AiInsightWhereUniqueInput | Prisma.AiInsightWhereUniqueInput[]
+  update?: Prisma.AiInsightUpdateWithWhereUniqueWithoutCurrencyInput | Prisma.AiInsightUpdateWithWhereUniqueWithoutCurrencyInput[]
+  updateMany?: Prisma.AiInsightUpdateManyWithWhereWithoutCurrencyInput | Prisma.AiInsightUpdateManyWithWhereWithoutCurrencyInput[]
+  deleteMany?: Prisma.AiInsightScalarWhereInput | Prisma.AiInsightScalarWhereInput[]
+}
+
 export type AiInsightCreateWithoutUserInput = {
   id?: string
   type: $Enums.InsightType
@@ -489,6 +555,7 @@ export type AiInsightCreateWithoutUserInput = {
   year?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  currency?: Prisma.CurrencyCreateNestedOneWithoutAiInsightsInput
 }
 
 export type AiInsightUncheckedCreateWithoutUserInput = {
@@ -499,6 +566,7 @@ export type AiInsightUncheckedCreateWithoutUserInput = {
   year?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  currencyId?: string | null
 }
 
 export type AiInsightCreateOrConnectWithoutUserInput = {
@@ -539,6 +607,55 @@ export type AiInsightScalarWhereInput = {
   userId?: Prisma.StringFilter<"AiInsight"> | string
   createdAt?: Prisma.DateTimeFilter<"AiInsight"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AiInsight"> | Date | string
+  currencyId?: Prisma.StringNullableFilter<"AiInsight"> | string | null
+}
+
+export type AiInsightCreateWithoutCurrencyInput = {
+  id?: string
+  type: $Enums.InsightType
+  data: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  month?: number | null
+  year?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutAiInsightsInput
+}
+
+export type AiInsightUncheckedCreateWithoutCurrencyInput = {
+  id?: string
+  type: $Enums.InsightType
+  data: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  month?: number | null
+  year?: number | null
+  userId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AiInsightCreateOrConnectWithoutCurrencyInput = {
+  where: Prisma.AiInsightWhereUniqueInput
+  create: Prisma.XOR<Prisma.AiInsightCreateWithoutCurrencyInput, Prisma.AiInsightUncheckedCreateWithoutCurrencyInput>
+}
+
+export type AiInsightCreateManyCurrencyInputEnvelope = {
+  data: Prisma.AiInsightCreateManyCurrencyInput | Prisma.AiInsightCreateManyCurrencyInput[]
+  skipDuplicates?: boolean
+}
+
+export type AiInsightUpsertWithWhereUniqueWithoutCurrencyInput = {
+  where: Prisma.AiInsightWhereUniqueInput
+  update: Prisma.XOR<Prisma.AiInsightUpdateWithoutCurrencyInput, Prisma.AiInsightUncheckedUpdateWithoutCurrencyInput>
+  create: Prisma.XOR<Prisma.AiInsightCreateWithoutCurrencyInput, Prisma.AiInsightUncheckedCreateWithoutCurrencyInput>
+}
+
+export type AiInsightUpdateWithWhereUniqueWithoutCurrencyInput = {
+  where: Prisma.AiInsightWhereUniqueInput
+  data: Prisma.XOR<Prisma.AiInsightUpdateWithoutCurrencyInput, Prisma.AiInsightUncheckedUpdateWithoutCurrencyInput>
+}
+
+export type AiInsightUpdateManyWithWhereWithoutCurrencyInput = {
+  where: Prisma.AiInsightScalarWhereInput
+  data: Prisma.XOR<Prisma.AiInsightUpdateManyMutationInput, Prisma.AiInsightUncheckedUpdateManyWithoutCurrencyInput>
 }
 
 export type AiInsightCreateManyUserInput = {
@@ -549,6 +666,7 @@ export type AiInsightCreateManyUserInput = {
   year?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  currencyId?: string | null
 }
 
 export type AiInsightUpdateWithoutUserInput = {
@@ -559,6 +677,7 @@ export type AiInsightUpdateWithoutUserInput = {
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currency?: Prisma.CurrencyUpdateOneWithoutAiInsightsNestedInput
 }
 
 export type AiInsightUncheckedUpdateWithoutUserInput = {
@@ -569,6 +688,7 @@ export type AiInsightUncheckedUpdateWithoutUserInput = {
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AiInsightUncheckedUpdateManyWithoutUserInput = {
@@ -577,6 +697,51 @@ export type AiInsightUncheckedUpdateManyWithoutUserInput = {
   data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type AiInsightCreateManyCurrencyInput = {
+  id?: string
+  type: $Enums.InsightType
+  data: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  month?: number | null
+  year?: number | null
+  userId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AiInsightUpdateWithoutCurrencyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumInsightTypeFieldUpdateOperationsInput | $Enums.InsightType
+  data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutAiInsightsNestedInput
+}
+
+export type AiInsightUncheckedUpdateWithoutCurrencyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumInsightTypeFieldUpdateOperationsInput | $Enums.InsightType
+  data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AiInsightUncheckedUpdateManyWithoutCurrencyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumInsightTypeFieldUpdateOperationsInput | $Enums.InsightType
+  data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -592,7 +757,9 @@ export type AiInsightSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  currencyId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  currency?: boolean | Prisma.AiInsight$currencyArgs<ExtArgs>
 }, ExtArgs["result"]["aiInsight"]>
 
 export type AiInsightSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -604,7 +771,9 @@ export type AiInsightSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  currencyId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  currency?: boolean | Prisma.AiInsight$currencyArgs<ExtArgs>
 }, ExtArgs["result"]["aiInsight"]>
 
 export type AiInsightSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -616,7 +785,9 @@ export type AiInsightSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  currencyId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  currency?: boolean | Prisma.AiInsight$currencyArgs<ExtArgs>
 }, ExtArgs["result"]["aiInsight"]>
 
 export type AiInsightSelectScalar = {
@@ -628,23 +799,28 @@ export type AiInsightSelectScalar = {
   userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  currencyId?: boolean
 }
 
-export type AiInsightOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "data" | "month" | "year" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["aiInsight"]>
+export type AiInsightOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "data" | "month" | "year" | "userId" | "createdAt" | "updatedAt" | "currencyId", ExtArgs["result"]["aiInsight"]>
 export type AiInsightInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  currency?: boolean | Prisma.AiInsight$currencyArgs<ExtArgs>
 }
 export type AiInsightIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  currency?: boolean | Prisma.AiInsight$currencyArgs<ExtArgs>
 }
 export type AiInsightIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  currency?: boolean | Prisma.AiInsight$currencyArgs<ExtArgs>
 }
 
 export type $AiInsightPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AiInsight"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    currency: Prisma.$CurrencyPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -655,6 +831,7 @@ export type $AiInsightPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     userId: string
     createdAt: Date
     updatedAt: Date
+    currencyId: string | null
   }, ExtArgs["result"]["aiInsight"]>
   composites: {}
 }
@@ -1050,6 +1227,7 @@ readonly fields: AiInsightFieldRefs;
 export interface Prisma__AiInsightClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  currency<T extends Prisma.AiInsight$currencyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AiInsight$currencyArgs<ExtArgs>>): Prisma.Prisma__CurrencyClient<runtime.Types.Result.GetResult<Prisma.$CurrencyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1087,6 +1265,7 @@ export interface AiInsightFieldRefs {
   readonly userId: Prisma.FieldRef<"AiInsight", 'String'>
   readonly createdAt: Prisma.FieldRef<"AiInsight", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AiInsight", 'DateTime'>
+  readonly currencyId: Prisma.FieldRef<"AiInsight", 'String'>
 }
     
 
@@ -1485,6 +1664,25 @@ export type AiInsightDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many AiInsights to delete.
    */
   limit?: number
+}
+
+/**
+ * AiInsight.currency
+ */
+export type AiInsight$currencyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Currency
+   */
+  select?: Prisma.CurrencySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Currency
+   */
+  omit?: Prisma.CurrencyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CurrencyInclude<ExtArgs> | null
+  where?: Prisma.CurrencyWhereInput
 }
 
 /**

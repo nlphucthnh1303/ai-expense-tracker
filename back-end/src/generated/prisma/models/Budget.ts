@@ -44,6 +44,7 @@ export type BudgetMinAggregateOutputType = {
   categoryId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  currencyId: string | null
 }
 
 export type BudgetMaxAggregateOutputType = {
@@ -56,6 +57,7 @@ export type BudgetMaxAggregateOutputType = {
   categoryId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  currencyId: string | null
 }
 
 export type BudgetCountAggregateOutputType = {
@@ -68,6 +70,7 @@ export type BudgetCountAggregateOutputType = {
   categoryId: number
   createdAt: number
   updatedAt: number
+  currencyId: number
   _all: number
 }
 
@@ -90,6 +93,7 @@ export type BudgetMinAggregateInputType = {
   categoryId?: true
   createdAt?: true
   updatedAt?: true
+  currencyId?: true
 }
 
 export type BudgetMaxAggregateInputType = {
@@ -102,6 +106,7 @@ export type BudgetMaxAggregateInputType = {
   categoryId?: true
   createdAt?: true
   updatedAt?: true
+  currencyId?: true
 }
 
 export type BudgetCountAggregateInputType = {
@@ -114,6 +119,7 @@ export type BudgetCountAggregateInputType = {
   categoryId?: true
   createdAt?: true
   updatedAt?: true
+  currencyId?: true
   _all?: true
 }
 
@@ -213,6 +219,7 @@ export type BudgetGroupByOutputType = {
   categoryId: string
   createdAt: Date
   updatedAt: Date
+  currencyId: string | null
   _count: BudgetCountAggregateOutputType | null
   _avg: BudgetAvgAggregateOutputType | null
   _sum: BudgetSumAggregateOutputType | null
@@ -248,8 +255,10 @@ export type BudgetWhereInput = {
   categoryId?: Prisma.StringFilter<"Budget"> | string
   createdAt?: Prisma.DateTimeFilter<"Budget"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Budget"> | Date | string
+  currencyId?: Prisma.StringNullableFilter<"Budget"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
+  currency?: Prisma.XOR<Prisma.CurrencyNullableScalarRelationFilter, Prisma.CurrencyWhereInput> | null
 }
 
 export type BudgetOrderByWithRelationInput = {
@@ -262,8 +271,10 @@ export type BudgetOrderByWithRelationInput = {
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  currencyId?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   category?: Prisma.CategoryOrderByWithRelationInput
+  currency?: Prisma.CurrencyOrderByWithRelationInput
 }
 
 export type BudgetWhereUniqueInput = Prisma.AtLeast<{
@@ -280,8 +291,10 @@ export type BudgetWhereUniqueInput = Prisma.AtLeast<{
   categoryId?: Prisma.StringFilter<"Budget"> | string
   createdAt?: Prisma.DateTimeFilter<"Budget"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Budget"> | Date | string
+  currencyId?: Prisma.StringNullableFilter<"Budget"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
+  currency?: Prisma.XOR<Prisma.CurrencyNullableScalarRelationFilter, Prisma.CurrencyWhereInput> | null
 }, "id" | "userId_categoryId_period">
 
 export type BudgetOrderByWithAggregationInput = {
@@ -294,6 +307,7 @@ export type BudgetOrderByWithAggregationInput = {
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  currencyId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BudgetCountOrderByAggregateInput
   _avg?: Prisma.BudgetAvgOrderByAggregateInput
   _max?: Prisma.BudgetMaxOrderByAggregateInput
@@ -314,6 +328,7 @@ export type BudgetScalarWhereWithAggregatesInput = {
   categoryId?: Prisma.StringWithAggregatesFilter<"Budget"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Budget"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Budget"> | Date | string
+  currencyId?: Prisma.StringNullableWithAggregatesFilter<"Budget"> | string | null
 }
 
 export type BudgetCreateInput = {
@@ -326,6 +341,7 @@ export type BudgetCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutBudgetsInput
   category: Prisma.CategoryCreateNestedOneWithoutBudgetsInput
+  currency?: Prisma.CurrencyCreateNestedOneWithoutBudgetsInput
 }
 
 export type BudgetUncheckedCreateInput = {
@@ -338,6 +354,7 @@ export type BudgetUncheckedCreateInput = {
   categoryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  currencyId?: string | null
 }
 
 export type BudgetUpdateInput = {
@@ -350,6 +367,7 @@ export type BudgetUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutBudgetsNestedInput
   category?: Prisma.CategoryUpdateOneRequiredWithoutBudgetsNestedInput
+  currency?: Prisma.CurrencyUpdateOneWithoutBudgetsNestedInput
 }
 
 export type BudgetUncheckedUpdateInput = {
@@ -362,6 +380,7 @@ export type BudgetUncheckedUpdateInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BudgetCreateManyInput = {
@@ -374,6 +393,7 @@ export type BudgetCreateManyInput = {
   categoryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  currencyId?: string | null
 }
 
 export type BudgetUpdateManyMutationInput = {
@@ -396,6 +416,7 @@ export type BudgetUncheckedUpdateManyInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BudgetListRelationFilter = {
@@ -424,6 +445,7 @@ export type BudgetCountOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  currencyId?: Prisma.SortOrder
 }
 
 export type BudgetAvgOrderByAggregateInput = {
@@ -440,6 +462,7 @@ export type BudgetMaxOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  currencyId?: Prisma.SortOrder
 }
 
 export type BudgetMinOrderByAggregateInput = {
@@ -452,6 +475,7 @@ export type BudgetMinOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  currencyId?: Prisma.SortOrder
 }
 
 export type BudgetSumOrderByAggregateInput = {
@@ -550,6 +574,48 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type BudgetCreateNestedManyWithoutCurrencyInput = {
+  create?: Prisma.XOR<Prisma.BudgetCreateWithoutCurrencyInput, Prisma.BudgetUncheckedCreateWithoutCurrencyInput> | Prisma.BudgetCreateWithoutCurrencyInput[] | Prisma.BudgetUncheckedCreateWithoutCurrencyInput[]
+  connectOrCreate?: Prisma.BudgetCreateOrConnectWithoutCurrencyInput | Prisma.BudgetCreateOrConnectWithoutCurrencyInput[]
+  createMany?: Prisma.BudgetCreateManyCurrencyInputEnvelope
+  connect?: Prisma.BudgetWhereUniqueInput | Prisma.BudgetWhereUniqueInput[]
+}
+
+export type BudgetUncheckedCreateNestedManyWithoutCurrencyInput = {
+  create?: Prisma.XOR<Prisma.BudgetCreateWithoutCurrencyInput, Prisma.BudgetUncheckedCreateWithoutCurrencyInput> | Prisma.BudgetCreateWithoutCurrencyInput[] | Prisma.BudgetUncheckedCreateWithoutCurrencyInput[]
+  connectOrCreate?: Prisma.BudgetCreateOrConnectWithoutCurrencyInput | Prisma.BudgetCreateOrConnectWithoutCurrencyInput[]
+  createMany?: Prisma.BudgetCreateManyCurrencyInputEnvelope
+  connect?: Prisma.BudgetWhereUniqueInput | Prisma.BudgetWhereUniqueInput[]
+}
+
+export type BudgetUpdateManyWithoutCurrencyNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetCreateWithoutCurrencyInput, Prisma.BudgetUncheckedCreateWithoutCurrencyInput> | Prisma.BudgetCreateWithoutCurrencyInput[] | Prisma.BudgetUncheckedCreateWithoutCurrencyInput[]
+  connectOrCreate?: Prisma.BudgetCreateOrConnectWithoutCurrencyInput | Prisma.BudgetCreateOrConnectWithoutCurrencyInput[]
+  upsert?: Prisma.BudgetUpsertWithWhereUniqueWithoutCurrencyInput | Prisma.BudgetUpsertWithWhereUniqueWithoutCurrencyInput[]
+  createMany?: Prisma.BudgetCreateManyCurrencyInputEnvelope
+  set?: Prisma.BudgetWhereUniqueInput | Prisma.BudgetWhereUniqueInput[]
+  disconnect?: Prisma.BudgetWhereUniqueInput | Prisma.BudgetWhereUniqueInput[]
+  delete?: Prisma.BudgetWhereUniqueInput | Prisma.BudgetWhereUniqueInput[]
+  connect?: Prisma.BudgetWhereUniqueInput | Prisma.BudgetWhereUniqueInput[]
+  update?: Prisma.BudgetUpdateWithWhereUniqueWithoutCurrencyInput | Prisma.BudgetUpdateWithWhereUniqueWithoutCurrencyInput[]
+  updateMany?: Prisma.BudgetUpdateManyWithWhereWithoutCurrencyInput | Prisma.BudgetUpdateManyWithWhereWithoutCurrencyInput[]
+  deleteMany?: Prisma.BudgetScalarWhereInput | Prisma.BudgetScalarWhereInput[]
+}
+
+export type BudgetUncheckedUpdateManyWithoutCurrencyNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetCreateWithoutCurrencyInput, Prisma.BudgetUncheckedCreateWithoutCurrencyInput> | Prisma.BudgetCreateWithoutCurrencyInput[] | Prisma.BudgetUncheckedCreateWithoutCurrencyInput[]
+  connectOrCreate?: Prisma.BudgetCreateOrConnectWithoutCurrencyInput | Prisma.BudgetCreateOrConnectWithoutCurrencyInput[]
+  upsert?: Prisma.BudgetUpsertWithWhereUniqueWithoutCurrencyInput | Prisma.BudgetUpsertWithWhereUniqueWithoutCurrencyInput[]
+  createMany?: Prisma.BudgetCreateManyCurrencyInputEnvelope
+  set?: Prisma.BudgetWhereUniqueInput | Prisma.BudgetWhereUniqueInput[]
+  disconnect?: Prisma.BudgetWhereUniqueInput | Prisma.BudgetWhereUniqueInput[]
+  delete?: Prisma.BudgetWhereUniqueInput | Prisma.BudgetWhereUniqueInput[]
+  connect?: Prisma.BudgetWhereUniqueInput | Prisma.BudgetWhereUniqueInput[]
+  update?: Prisma.BudgetUpdateWithWhereUniqueWithoutCurrencyInput | Prisma.BudgetUpdateWithWhereUniqueWithoutCurrencyInput[]
+  updateMany?: Prisma.BudgetUpdateManyWithWhereWithoutCurrencyInput | Prisma.BudgetUpdateManyWithWhereWithoutCurrencyInput[]
+  deleteMany?: Prisma.BudgetScalarWhereInput | Prisma.BudgetScalarWhereInput[]
+}
+
 export type BudgetCreateWithoutUserInput = {
   id?: string
   amount: number
@@ -559,6 +625,7 @@ export type BudgetCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutBudgetsInput
+  currency?: Prisma.CurrencyCreateNestedOneWithoutBudgetsInput
 }
 
 export type BudgetUncheckedCreateWithoutUserInput = {
@@ -570,6 +637,7 @@ export type BudgetUncheckedCreateWithoutUserInput = {
   categoryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  currencyId?: string | null
 }
 
 export type BudgetCreateOrConnectWithoutUserInput = {
@@ -611,6 +679,7 @@ export type BudgetScalarWhereInput = {
   categoryId?: Prisma.StringFilter<"Budget"> | string
   createdAt?: Prisma.DateTimeFilter<"Budget"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Budget"> | Date | string
+  currencyId?: Prisma.StringNullableFilter<"Budget"> | string | null
 }
 
 export type BudgetCreateWithoutCategoryInput = {
@@ -622,6 +691,7 @@ export type BudgetCreateWithoutCategoryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutBudgetsInput
+  currency?: Prisma.CurrencyCreateNestedOneWithoutBudgetsInput
 }
 
 export type BudgetUncheckedCreateWithoutCategoryInput = {
@@ -633,6 +703,7 @@ export type BudgetUncheckedCreateWithoutCategoryInput = {
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  currencyId?: string | null
 }
 
 export type BudgetCreateOrConnectWithoutCategoryInput = {
@@ -661,6 +732,56 @@ export type BudgetUpdateManyWithWhereWithoutCategoryInput = {
   data: Prisma.XOR<Prisma.BudgetUpdateManyMutationInput, Prisma.BudgetUncheckedUpdateManyWithoutCategoryInput>
 }
 
+export type BudgetCreateWithoutCurrencyInput = {
+  id?: string
+  amount: number
+  period?: $Enums.BudgetPeriod
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutBudgetsInput
+  category: Prisma.CategoryCreateNestedOneWithoutBudgetsInput
+}
+
+export type BudgetUncheckedCreateWithoutCurrencyInput = {
+  id?: string
+  amount: number
+  period?: $Enums.BudgetPeriod
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  userId: string
+  categoryId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BudgetCreateOrConnectWithoutCurrencyInput = {
+  where: Prisma.BudgetWhereUniqueInput
+  create: Prisma.XOR<Prisma.BudgetCreateWithoutCurrencyInput, Prisma.BudgetUncheckedCreateWithoutCurrencyInput>
+}
+
+export type BudgetCreateManyCurrencyInputEnvelope = {
+  data: Prisma.BudgetCreateManyCurrencyInput | Prisma.BudgetCreateManyCurrencyInput[]
+  skipDuplicates?: boolean
+}
+
+export type BudgetUpsertWithWhereUniqueWithoutCurrencyInput = {
+  where: Prisma.BudgetWhereUniqueInput
+  update: Prisma.XOR<Prisma.BudgetUpdateWithoutCurrencyInput, Prisma.BudgetUncheckedUpdateWithoutCurrencyInput>
+  create: Prisma.XOR<Prisma.BudgetCreateWithoutCurrencyInput, Prisma.BudgetUncheckedCreateWithoutCurrencyInput>
+}
+
+export type BudgetUpdateWithWhereUniqueWithoutCurrencyInput = {
+  where: Prisma.BudgetWhereUniqueInput
+  data: Prisma.XOR<Prisma.BudgetUpdateWithoutCurrencyInput, Prisma.BudgetUncheckedUpdateWithoutCurrencyInput>
+}
+
+export type BudgetUpdateManyWithWhereWithoutCurrencyInput = {
+  where: Prisma.BudgetScalarWhereInput
+  data: Prisma.XOR<Prisma.BudgetUpdateManyMutationInput, Prisma.BudgetUncheckedUpdateManyWithoutCurrencyInput>
+}
+
 export type BudgetCreateManyUserInput = {
   id?: string
   amount: number
@@ -670,6 +791,7 @@ export type BudgetCreateManyUserInput = {
   categoryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  currencyId?: string | null
 }
 
 export type BudgetUpdateWithoutUserInput = {
@@ -681,6 +803,7 @@ export type BudgetUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutBudgetsNestedInput
+  currency?: Prisma.CurrencyUpdateOneWithoutBudgetsNestedInput
 }
 
 export type BudgetUncheckedUpdateWithoutUserInput = {
@@ -692,6 +815,7 @@ export type BudgetUncheckedUpdateWithoutUserInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BudgetUncheckedUpdateManyWithoutUserInput = {
@@ -703,6 +827,7 @@ export type BudgetUncheckedUpdateManyWithoutUserInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BudgetCreateManyCategoryInput = {
@@ -714,6 +839,7 @@ export type BudgetCreateManyCategoryInput = {
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  currencyId?: string | null
 }
 
 export type BudgetUpdateWithoutCategoryInput = {
@@ -725,6 +851,7 @@ export type BudgetUpdateWithoutCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutBudgetsNestedInput
+  currency?: Prisma.CurrencyUpdateOneWithoutBudgetsNestedInput
 }
 
 export type BudgetUncheckedUpdateWithoutCategoryInput = {
@@ -736,6 +863,7 @@ export type BudgetUncheckedUpdateWithoutCategoryInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BudgetUncheckedUpdateManyWithoutCategoryInput = {
@@ -745,6 +873,55 @@ export type BudgetUncheckedUpdateManyWithoutCategoryInput = {
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type BudgetCreateManyCurrencyInput = {
+  id?: string
+  amount: number
+  period?: $Enums.BudgetPeriod
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  userId: string
+  categoryId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BudgetUpdateWithoutCurrencyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  period?: Prisma.EnumBudgetPeriodFieldUpdateOperationsInput | $Enums.BudgetPeriod
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutBudgetsNestedInput
+  category?: Prisma.CategoryUpdateOneRequiredWithoutBudgetsNestedInput
+}
+
+export type BudgetUncheckedUpdateWithoutCurrencyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  period?: Prisma.EnumBudgetPeriodFieldUpdateOperationsInput | $Enums.BudgetPeriod
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BudgetUncheckedUpdateManyWithoutCurrencyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  period?: Prisma.EnumBudgetPeriodFieldUpdateOperationsInput | $Enums.BudgetPeriod
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -761,8 +938,10 @@ export type BudgetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  currencyId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  currency?: boolean | Prisma.Budget$currencyArgs<ExtArgs>
 }, ExtArgs["result"]["budget"]>
 
 export type BudgetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -775,8 +954,10 @@ export type BudgetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  currencyId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  currency?: boolean | Prisma.Budget$currencyArgs<ExtArgs>
 }, ExtArgs["result"]["budget"]>
 
 export type BudgetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -789,8 +970,10 @@ export type BudgetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  currencyId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  currency?: boolean | Prisma.Budget$currencyArgs<ExtArgs>
 }, ExtArgs["result"]["budget"]>
 
 export type BudgetSelectScalar = {
@@ -803,20 +986,24 @@ export type BudgetSelectScalar = {
   categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  currencyId?: boolean
 }
 
-export type BudgetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "amount" | "period" | "startDate" | "endDate" | "userId" | "categoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["budget"]>
+export type BudgetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "amount" | "period" | "startDate" | "endDate" | "userId" | "categoryId" | "createdAt" | "updatedAt" | "currencyId", ExtArgs["result"]["budget"]>
 export type BudgetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  currency?: boolean | Prisma.Budget$currencyArgs<ExtArgs>
 }
 export type BudgetIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  currency?: boolean | Prisma.Budget$currencyArgs<ExtArgs>
 }
 export type BudgetIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  currency?: boolean | Prisma.Budget$currencyArgs<ExtArgs>
 }
 
 export type $BudgetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -824,6 +1011,7 @@ export type $BudgetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     category: Prisma.$CategoryPayload<ExtArgs>
+    currency: Prisma.$CurrencyPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -835,6 +1023,7 @@ export type $BudgetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     categoryId: string
     createdAt: Date
     updatedAt: Date
+    currencyId: string | null
   }, ExtArgs["result"]["budget"]>
   composites: {}
 }
@@ -1231,6 +1420,7 @@ export interface Prisma__BudgetClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   category<T extends Prisma.CategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  currency<T extends Prisma.Budget$currencyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Budget$currencyArgs<ExtArgs>>): Prisma.Prisma__CurrencyClient<runtime.Types.Result.GetResult<Prisma.$CurrencyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1269,6 +1459,7 @@ export interface BudgetFieldRefs {
   readonly categoryId: Prisma.FieldRef<"Budget", 'String'>
   readonly createdAt: Prisma.FieldRef<"Budget", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Budget", 'DateTime'>
+  readonly currencyId: Prisma.FieldRef<"Budget", 'String'>
 }
     
 
@@ -1667,6 +1858,25 @@ export type BudgetDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Budgets to delete.
    */
   limit?: number
+}
+
+/**
+ * Budget.currency
+ */
+export type Budget$currencyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Currency
+   */
+  select?: Prisma.CurrencySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Currency
+   */
+  omit?: Prisma.CurrencyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CurrencyInclude<ExtArgs> | null
+  where?: Prisma.CurrencyWhereInput
 }
 
 /**

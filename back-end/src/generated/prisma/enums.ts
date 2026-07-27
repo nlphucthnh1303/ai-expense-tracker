@@ -43,3 +43,20 @@ export const NotificationType = {
 } as const
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
+
+
+export const CurrencyCode = {
+  VND: 'VND',
+  USD: 'USD',
+  EUR: 'EUR',
+  GBP: 'GBP',
+  JPY: 'JPY',
+  CNY: 'CNY',
+  KRW: 'KRW',
+  SGD: 'SGD',
+  THB: 'THB',
+  AUD: 'AUD',
+  CAD: 'CAD'
+} as const
+
+export type CurrencyCode = (typeof CurrencyCode)[keyof typeof CurrencyCode]

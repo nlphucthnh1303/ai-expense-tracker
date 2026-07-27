@@ -20,6 +20,7 @@ model User {
   budgets      Budget[]
   aiInsights   AiInsight[]
   notifications Notification[]
+  preference    UserPreference?
 }
 
 enum CategoryType {
@@ -62,6 +63,9 @@ model Transaction {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  currencyId String?
+  currency   Currency? @relation(fields: [currencyId], references: [id])
 }
 
 enum BudgetPeriod {
@@ -86,6 +90,9 @@ model Budget {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  currencyId String?
+  currency   Currency? @relation(fields: [currencyId], references: [id])
+
   @@unique([userId, categoryId, period])
 }
 
@@ -109,6 +116,9 @@ model AiInsight {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  currencyId String?
+  currency   Currency? @relation(fields: [currencyId], references: [id])
 }
 
 enum NotificationType {
@@ -131,3 +141,66 @@ model Notification {
   createdAt DateTime @default(now())
 }
 
+enum CurrencyCode {
+  VND
+  USD
+  EUR
+  GBP
+  JPY
+  CNY
+  KRW
+  SGD
+  THB
+  AUD
+  CAD
+}
+
+model Currency {
+  id            String         @id @default(uuid())
+  code          CurrencyCode   @unique
+  symbol        String
+  name          String
+  isBase        Boolean        @default(false)
+  isActive      Boolean        @default(true)
+  decimalPlaces Int            @default(0)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  fromExchangeRates ExchangeRate[] @relation("fromCurrency")
+  toExchangeRates   ExchangeRate[] @relation("toCurrency")
+  userPreferences   UserPreference[]
+  transactions      Transaction[]
+  budgets           Budget[]
+  aiInsights        AiInsight[]
+
+  @@map("currencies")
+}
+
+model ExchangeRate {
+  id             String   @id @default(uuid())
+  fromCurrencyId String
+  fromCurrency   Currency @relation("fromCurrency", fields: [fromCurrencyId], references: [id], onDelete: Cascade)
+  toCurrencyId   String
+  toCurrency     Currency @relation("toCurrency", fields: [toCurrencyId], references: [id], onDelete: Cascade)
+  rate           Float
+  effectiveDate  DateTime @default(now())
+  source         String   @default("manual")
+  createdAt      DateTime @default(now())
+
+  @@unique([fromCurrencyId, toCurrencyId, effectiveDate])
+  @@index([fromCurrencyId, toCurrencyId, effectiveDate])
+  @@map("exchange_rates")
+}
+
+model UserPreference {
+  id                  String   @id @default(uuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  preferredCurrencyId String
+  preferredCurrency   Currency @relation(fields: [preferredCurrencyId], references: [id])
+  autoConvert         Boolean  @default(true)
+  showOriginal        Boolean  @default(false)
+  updatedAt           DateTime @updatedAt
+
+  @@map("user_preferences")
+}

@@ -6,6 +6,8 @@ import budgetRoutes from './budget.routes';
 import insightRoutes from './insight.routes';
 import dashboardRoutes from './dashboard.routes';
 import notificationRoutes from './notification.routes';
+import currencyRoutes from './currency.routes';
+import preferenceRoutes from './preference.routes';
 
 const router = Router();
 
@@ -16,5 +18,7 @@ router.use('/budgets', budgetRoutes);
 router.use('/insights', insightRoutes);
 router.use('/dashboard', dashboardRoutes);
 router.use('/notifications', notificationRoutes);
+router.use('/currencies', currencyRoutes);
+router.use('/user/preferences', preferenceRoutes);
 
 export default router;
