@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const preference_controller_1 = require("../controllers/preference.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticate);
+router.get('/', preference_controller_1.PreferenceController.getPreferences);
+router.patch('/currency', preference_controller_1.PreferenceController.updateCurrencyPreference);
+exports.default = router;

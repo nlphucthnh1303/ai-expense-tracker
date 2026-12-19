@@ -48,7 +48,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.defineExtension = exports.JsonNullValueFilter = exports.NullsOrder = exports.QueryMode = exports.JsonNullValueInput = exports.SortOrder = exports.AiInsightScalarFieldEnum = exports.BudgetScalarFieldEnum = exports.TransactionScalarFieldEnum = exports.CategoryScalarFieldEnum = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.prismaVersion = exports.getExtensionContext = exports.Decimal = exports.Sql = exports.raw = exports.join = exports.empty = exports.sql = exports.PrismaClientValidationError = exports.PrismaClientInitializationError = exports.PrismaClientRustPanicError = exports.PrismaClientUnknownRequestError = exports.PrismaClientKnownRequestError = void 0;
+exports.defineExtension = exports.JsonNullValueFilter = exports.NullsOrder = exports.QueryMode = exports.NullableJsonNullValueInput = exports.JsonNullValueInput = exports.SortOrder = exports.ActivityScalarFieldEnum = exports.TaskScalarFieldEnum = exports.ColumnScalarFieldEnum = exports.BoardMemberScalarFieldEnum = exports.BoardScalarFieldEnum = exports.HabitLogScalarFieldEnum = exports.HabitScalarFieldEnum = exports.MenuItemScalarFieldEnum = exports.UserPreferenceScalarFieldEnum = exports.ExchangeRateScalarFieldEnum = exports.CurrencyScalarFieldEnum = exports.NotificationScalarFieldEnum = exports.AiInsightScalarFieldEnum = exports.BudgetScalarFieldEnum = exports.TransactionScalarFieldEnum = exports.CategoryScalarFieldEnum = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.prismaVersion = exports.getExtensionContext = exports.Decimal = exports.Sql = exports.raw = exports.join = exports.empty = exports.sql = exports.PrismaClientValidationError = exports.PrismaClientInitializationError = exports.PrismaClientRustPanicError = exports.PrismaClientUnknownRequestError = exports.PrismaClientKnownRequestError = void 0;
 const runtime = __importStar(require("@prisma/client/runtime/client"));
 /**
  * Prisma Errors
@@ -107,7 +107,19 @@ exports.ModelName = {
     Category: 'Category',
     Transaction: 'Transaction',
     Budget: 'Budget',
-    AiInsight: 'AiInsight'
+    AiInsight: 'AiInsight',
+    Notification: 'Notification',
+    Currency: 'Currency',
+    ExchangeRate: 'ExchangeRate',
+    UserPreference: 'UserPreference',
+    MenuItem: 'MenuItem',
+    Habit: 'Habit',
+    HabitLog: 'HabitLog',
+    Board: 'Board',
+    BoardMember: 'BoardMember',
+    Column: 'Column',
+    Task: 'Task',
+    Activity: 'Activity'
 };
 /**
  * Enums
@@ -146,7 +158,8 @@ exports.TransactionScalarFieldEnum = {
     userId: 'userId',
     categoryId: 'categoryId',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    currencyId: 'currencyId'
 };
 exports.BudgetScalarFieldEnum = {
     id: 'id',
@@ -157,7 +170,8 @@ exports.BudgetScalarFieldEnum = {
     userId: 'userId',
     categoryId: 'categoryId',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    currencyId: 'currencyId'
 };
 exports.AiInsightScalarFieldEnum = {
     id: 'id',
@@ -167,13 +181,138 @@ exports.AiInsightScalarFieldEnum = {
     year: 'year',
     userId: 'userId',
     createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    currencyId: 'currencyId'
+};
+exports.NotificationScalarFieldEnum = {
+    id: 'id',
+    message: 'message',
+    type: 'type',
+    isRead: 'isRead',
+    link: 'link',
+    userId: 'userId',
+    createdAt: 'createdAt'
+};
+exports.CurrencyScalarFieldEnum = {
+    id: 'id',
+    code: 'code',
+    symbol: 'symbol',
+    name: 'name',
+    isBase: 'isBase',
+    isActive: 'isActive',
+    decimalPlaces: 'decimalPlaces',
+    createdAt: 'createdAt',
     updatedAt: 'updatedAt'
+};
+exports.ExchangeRateScalarFieldEnum = {
+    id: 'id',
+    fromCurrencyId: 'fromCurrencyId',
+    toCurrencyId: 'toCurrencyId',
+    rate: 'rate',
+    effectiveDate: 'effectiveDate',
+    source: 'source',
+    createdAt: 'createdAt'
+};
+exports.UserPreferenceScalarFieldEnum = {
+    id: 'id',
+    userId: 'userId',
+    preferredCurrencyId: 'preferredCurrencyId',
+    autoConvert: 'autoConvert',
+    showOriginal: 'showOriginal',
+    updatedAt: 'updatedAt'
+};
+exports.MenuItemScalarFieldEnum = {
+    id: 'id',
+    title: 'title',
+    path: 'path',
+    icon: 'icon',
+    order: 'order',
+    isActive: 'isActive',
+    parentId: 'parentId',
+    userId: 'userId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.HabitScalarFieldEnum = {
+    id: 'id',
+    name: 'name',
+    description: 'description',
+    category: 'category',
+    frequency: 'frequency',
+    targetDays: 'targetDays',
+    color: 'color',
+    icon: 'icon',
+    isArchived: 'isArchived',
+    order: 'order',
+    userId: 'userId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.HabitLogScalarFieldEnum = {
+    id: 'id',
+    habitId: 'habitId',
+    completedDate: 'completedDate',
+    userId: 'userId',
+    createdAt: 'createdAt'
+};
+exports.BoardScalarFieldEnum = {
+    id: 'id',
+    title: 'title',
+    description: 'description',
+    color: 'color',
+    isPublic: 'isPublic',
+    ownerId: 'ownerId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.BoardMemberScalarFieldEnum = {
+    id: 'id',
+    boardId: 'boardId',
+    userId: 'userId',
+    role: 'role',
+    createdAt: 'createdAt'
+};
+exports.ColumnScalarFieldEnum = {
+    id: 'id',
+    boardId: 'boardId',
+    title: 'title',
+    order: 'order',
+    color: 'color',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.TaskScalarFieldEnum = {
+    id: 'id',
+    boardId: 'boardId',
+    columnId: 'columnId',
+    title: 'title',
+    description: 'description',
+    priority: 'priority',
+    status: 'status',
+    dueDate: 'dueDate',
+    order: 'order',
+    assigneeId: 'assigneeId',
+    creatorId: 'creatorId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.ActivityScalarFieldEnum = {
+    id: 'id',
+    boardId: 'boardId',
+    userId: 'userId',
+    action: 'action',
+    details: 'details',
+    createdAt: 'createdAt'
 };
 exports.SortOrder = {
     asc: 'asc',
     desc: 'desc'
 };
 exports.JsonNullValueInput = {
+    JsonNull: exports.JsonNull
+};
+exports.NullableJsonNullValueInput = {
+    DbNull: exports.DbNull,
     JsonNull: exports.JsonNull
 };
 exports.QueryMode = {

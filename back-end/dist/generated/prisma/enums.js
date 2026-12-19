@@ -9,7 +9,7 @@
 * 🟢 You can import this file directly.
 */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.InsightType = exports.BudgetPeriod = exports.CategoryType = void 0;
+exports.CurrencyCode = exports.NotificationType = exports.InsightType = exports.BudgetPeriod = exports.CategoryType = void 0;
 exports.CategoryType = {
     INCOME: 'INCOME',
     EXPENSE: 'EXPENSE'
@@ -23,4 +23,23 @@ exports.InsightType = {
     SAVINGS_TIPS: 'SAVINGS_TIPS',
     BUDGET_VERDICT: 'BUDGET_VERDICT',
     SPENDING_ANALYZER: 'SPENDING_ANALYZER'
+};
+exports.NotificationType = {
+    SUCCESS: 'SUCCESS',
+    ERROR: 'ERROR',
+    WARNING: 'WARNING',
+    INFO: 'INFO'
+};
+exports.CurrencyCode = {
+    VND: 'VND',
+    USD: 'USD',
+    EUR: 'EUR',
+    GBP: 'GBP',
+    JPY: 'JPY',
+    CNY: 'CNY',
+    KRW: 'KRW',
+    SGD: 'SGD',
+    THB: 'THB',
+    AUD: 'AUD',
+    CAD: 'CAD'
 };

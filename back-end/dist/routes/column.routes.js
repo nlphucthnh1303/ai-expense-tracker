@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const column_controller_1 = require("../controllers/kanban/column.controller");
+const router = (0, express_1.Router)({ mergeParams: true });
+router.use(auth_middleware_1.authenticate);
+router.post('/', column_controller_1.createColumn);
+router.patch('/:columnId', column_controller_1.updateColumn);
+router.delete('/:columnId', column_controller_1.deleteColumn);
+exports.default = router;

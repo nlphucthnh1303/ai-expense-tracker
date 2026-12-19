@@ -4,7 +4,16 @@ import jwt from 'jsonwebtoken';
 import { prisma } from '../db';
 import { AuthRequest } from '../middleware/auth.middleware';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-key-replace-me';
+const getJwtSecret = (): string => {
+  const secret = process.env.JWT_SECRET;
+  if (secret) return secret;
+
+  if (process.env.NODE_ENV !== 'production') {
+    return 'development-only-change-before-production';
+  }
+
+  throw new Error('JWT_SECRET must be configured in production.');
+};
 
 const DEFAULT_CATEGORIES = [
   { name: 'Salary', type: 'INCOME', icon: 'DollarSign', color: '#10B981', isDefault: true },
@@ -55,7 +64,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
       data: categoriesToCreate,
     });
 
-    const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
+    const token = jwt.sign({ userId: user.id }, getJwtSecret(), { expiresIn: '7d' });
     res.status(201).json({ user: { id: user.id, email: user.email, name: user.name }, token });
   } catch (error) {
     res.status(500).json({ error: 'Failed to register' });
@@ -82,7 +91,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
+    const token = jwt.sign({ userId: user.id }, getJwtSecret(), { expiresIn: '7d' });
     res.json({ user: { id: user.id, email: user.email, name: user.name }, token });
   } catch (error) {
     res.status(500).json({ error: 'Failed to login' });

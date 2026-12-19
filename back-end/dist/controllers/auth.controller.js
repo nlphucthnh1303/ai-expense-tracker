@@ -7,7 +7,15 @@ exports.getMe = exports.login = exports.register = void 0;
 const bcrypt_1 = __importDefault(require("bcrypt"));
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const db_1 = require("../db");
-const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-key-replace-me';
+const getJwtSecret = () => {
+    const secret = process.env.JWT_SECRET;
+    if (secret)
+        return secret;
+    if (process.env.NODE_ENV !== 'production') {
+        return 'development-only-change-before-production';
+    }
+    throw new Error('JWT_SECRET must be configured in production.');
+};
 const DEFAULT_CATEGORIES = [
     { name: 'Salary', type: 'INCOME', icon: 'DollarSign', color: '#10B981', isDefault: true },
     { name: 'Freelance', type: 'INCOME', icon: 'Briefcase', color: '#3B82F6', isDefault: true },
@@ -51,7 +59,7 @@ const register = async (req, res) => {
         await db_1.prisma.category.createMany({
             data: categoriesToCreate,
         });
-        const token = jsonwebtoken_1.default.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
+        const token = jsonwebtoken_1.default.sign({ userId: user.id }, getJwtSecret(), { expiresIn: '7d' });
         res.status(201).json({ user: { id: user.id, email: user.email, name: user.name }, token });
     }
     catch (error) {
@@ -76,7 +84,7 @@ const login = async (req, res) => {
             res.status(401).json({ error: 'Invalid password' });
             return;
         }
-        const token = jsonwebtoken_1.default.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
+        const token = jsonwebtoken_1.default.sign({ userId: user.id }, getJwtSecret(), { expiresIn: '7d' });
         res.json({ user: { id: user.id, email: user.email, name: user.name }, token });
     }
     catch (error) {

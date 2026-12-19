@@ -1,7 +1,16 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-key-replace-me';
+const getJwtSecret = (): string => {
+  const secret = process.env.JWT_SECRET;
+  if (secret) return secret;
+
+  if (process.env.NODE_ENV !== 'production') {
+    return 'development-only-change-before-production';
+  }
+
+  throw new Error('JWT_SECRET must be configured in production.');
+};
 
 export interface AuthRequest extends Request {
   user?: {
@@ -15,7 +24,7 @@ export const authenticate = (req: AuthRequest, res: Response, next: NextFunction
   if (authHeader) {
     const token = authHeader.split(' ')[1];
 
-    jwt.verify(token, JWT_SECRET, (err, user) => {
+    jwt.verify(token, getJwtSecret(), (err, user) => {
       if (err) {
         return res.sendStatus(403);
       }

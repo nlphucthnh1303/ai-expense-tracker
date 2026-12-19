@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const task_controller_1 = require("../controllers/kanban/task.controller");
+const router = (0, express_1.Router)({ mergeParams: true });
+router.use(auth_middleware_1.authenticate);
+router.get('/', task_controller_1.getTasks);
+router.post('/', task_controller_1.createTask);
+router.patch('/:taskId', task_controller_1.updateTask);
+router.patch('/:taskId/move', task_controller_1.moveTask);
+router.delete('/:taskId', task_controller_1.deleteTask);
+exports.default = router;

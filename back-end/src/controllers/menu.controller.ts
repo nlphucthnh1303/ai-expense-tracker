@@ -3,12 +3,19 @@ import { prisma } from '../db';
 import { AuthRequest } from '../middleware/auth.middleware';
 
 const DEFAULT_MENU_ITEMS = [
-    { title: 'Tổng quan', path: '/', icon: 'LayoutDashboard', order: 1, isActive: true, parentId: null },
-    { title: 'Giao dịch', path: '/transactions', icon: 'ArrowLeftRight', order: 2, isActive: true, parentId: null },
-    { title: 'Danh mục', path: '/categories', icon: 'Folder', order: 3, isActive: true, parentId: null },
-    { title: 'Ngân sách', path: '/budgets', icon: 'Target', order: 4, isActive: true, parentId: null },
-    { title: 'Phân tích AI', path: '/insights', icon: 'Sparkles', order: 5, isActive: true, parentId: null },
-    { title: 'Cài đặt', path: '/settings', icon: 'Settings', order: 6, isActive: true, parentId: null }
+    { id: 'menu-flowboard', title: 'Kanban Dashboard', path: '/', icon: 'LayoutDashboard', order: 1, isActive: true, parentId: null },
+    { id: 'menu-tasks', title: 'Việc của tôi', path: '/my-tasks', icon: 'CheckSquare', order: 2, isActive: true, parentId: null },
+    { id: 'menu-calendar', title: 'Lịch tiến độ', path: '/calendar', icon: 'Calendar', order: 3, isActive: true, parentId: null },
+    { id: 'menu-team', title: 'Đội ngũ', path: '/team', icon: 'Users', order: 4, isActive: true, parentId: null },
+    { id: 'menu-finance', title: 'Tổng quan tài chính', path: '/finance', icon: 'Wallet', order: 5, isActive: true, parentId: null },
+    { id: 'menu-transactions', title: 'Giao dịch', path: '/finance/transactions', icon: 'CreditCard', order: 6, isActive: true, parentId: 'menu-finance' },
+    { id: 'menu-categories', title: 'Danh mục tài chính', path: '/finance/categories', icon: 'Tag', order: 7, isActive: true, parentId: 'menu-finance' },
+    { id: 'menu-budgets', title: 'Ngân sách', path: '/finance/budgets', icon: 'Target', order: 8, isActive: true, parentId: 'menu-finance' },
+    { id: 'menu-habits', title: 'Thói quen cá nhân', path: '/habits', icon: 'Flame', order: 9, isActive: true, parentId: null },
+    { id: 'menu-habits-list', title: 'Danh sách thói quen', path: '/habits/list', icon: 'ListChecks', order: 10, isActive: true, parentId: 'menu-habits' },
+    { id: 'menu-habits-weekly', title: 'Ma trận tuần', path: '/habits/weekly', icon: 'CalendarDays', order: 11, isActive: true, parentId: 'menu-habits' },
+    { id: 'menu-habits-stats', title: 'Thống kê & AI Coach', path: '/habits/stats', icon: 'BarChart2', order: 12, isActive: true, parentId: 'menu-habits' },
+    { id: 'menu-settings', title: 'Cài đặt', path: '/settings', icon: 'Settings', order: 13, isActive: true, parentId: null }
 ];
 
 export const getMenuItems = async (req: AuthRequest, res: Response): Promise<void> => {
@@ -28,15 +35,78 @@ export const getMenuItems = async (req: AuthRequest, res: Response): Promise<voi
         if (items.length === 0) {
             await prisma.menuItem.createMany({
                 data: DEFAULT_MENU_ITEMS.map(item => ({
-                    ...item,
+                    title: item.title,
+                    path: item.path,
+                    icon: item.icon,
+                    order: item.order,
+                    isActive: item.isActive,
+                    parentId: item.parentId ? (item.parentId.startsWith('menu-') ? null : item.parentId) : null,
                     userId
                 }))
             });
+
+            // Re-fetch parent to link parentId correctly
+            const parent = await prisma.menuItem.findFirst({
+                where: { userId, path: '/habits', parentId: null }
+            });
+            if (parent) {
+                await prisma.menuItem.updateMany({
+                    where: { userId, path: { in: ['/habits/list', '/habits/weekly', '/habits/stats', '/habits/insights'] } },
+                    data: { parentId: parent.id }
+                });
+            }
 
             items = await prisma.menuItem.findMany({
                 where: { userId },
                 orderBy: { order: 'asc' }
             });
+        } else {
+            // Check if habit menu exists, if not create it for existing users
+            const hasHabitMenu = items.some(i => i.path.startsWith('/habits'));
+            if (!hasHabitMenu) {
+                const parent = await prisma.menuItem.create({
+                    data: {
+                        title: 'Thói quen cá nhân',
+                        path: '/habits',
+                        icon: 'Flame',
+                        order: 5,
+                        isActive: true,
+                        userId
+                    }
+                });
+                await prisma.menuItem.createMany({
+                    data: [
+                        { title: 'Tổng quan thói quen', path: '/habits', icon: 'LayoutDashboard', order: 1, isActive: true, parentId: parent.id, userId },
+                        { title: 'Danh sách thói quen', path: '/habits/list', icon: 'ListChecks', order: 2, isActive: true, parentId: parent.id, userId },
+                        { title: 'Ma trận tuần', path: '/habits/weekly', icon: 'Calendar', order: 3, isActive: true, parentId: parent.id, userId },
+                        { title: 'Thống kê & Báo cáo', path: '/habits/stats', icon: 'BarChart2', order: 4, isActive: true, parentId: parent.id, userId },
+                        { title: 'AI Habit Coach', path: '/habits/insights', icon: 'Sparkles', order: 5, isActive: true, parentId: parent.id, userId }
+                    ]
+                });
+                items = await prisma.menuItem.findMany({
+                    where: { userId },
+                    orderBy: { order: 'asc' }
+                });
+            }
+
+            // Check if kanban menu exists, if not create it for existing users
+            const hasKanbanMenu = items.some(i => i.path.startsWith('/kanban'));
+            if (!hasKanbanMenu) {
+                await prisma.menuItem.create({
+                    data: {
+                        title: 'Quản lý Kanban',
+                        path: '/kanban/dashboard',
+                        icon: 'FolderKanban',
+                        order: 5,
+                        isActive: true,
+                        userId
+                    }
+                });
+                items = await prisma.menuItem.findMany({
+                    where: { userId },
+                    orderBy: { order: 'asc' }
+                });
+            }
         }
 
         res.json(items);

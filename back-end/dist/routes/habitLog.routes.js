@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const habitLog_controller_1 = require("../controllers/habitLog.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticate);
+router.post('/', habitLog_controller_1.logHabit);
+router.delete('/', habitLog_controller_1.unlogHabit);
+router.get('/today', habitLog_controller_1.getTodayLogs);
+router.get('/range', habitLog_controller_1.getRangeLogs);
+router.get('/heatmap', habitLog_controller_1.getHeatmap);
+router.get('/stats', habitLog_controller_1.getStats);
+router.get('/stats/:id', habitLog_controller_1.getHabitStats);
+exports.default = router;

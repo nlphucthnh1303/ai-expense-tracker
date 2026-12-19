@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const ai_controller_1 = require("../controllers/kanban/ai.controller");
+const router = (0, express_1.Router)({ mergeParams: true });
+router.use(auth_middleware_1.authenticate);
+router.post('/generate-tasks', ai_controller_1.generateTasks);
+router.post('/breakdown', ai_controller_1.breakdownTask);
+router.post('/summary', ai_controller_1.boardSummary);
+exports.default = router;

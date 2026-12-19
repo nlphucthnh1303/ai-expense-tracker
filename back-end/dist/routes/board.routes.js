@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const board_controller_1 = require("../controllers/kanban/board.controller");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticate);
+router.get('/', board_controller_1.getBoards);
+router.post('/', board_controller_1.createBoard);
+router.get('/:id', board_controller_1.getBoardDetail);
+router.patch('/:id', board_controller_1.updateBoard);
+router.delete('/:id', board_controller_1.deleteBoard);
+router.get('/:id/activity', board_controller_1.getBoardActivities);
+router.post('/:id/members', board_controller_1.addBoardMember);
+router.delete('/:id/members/:memberUserId', board_controller_1.removeBoardMember);
+exports.default = router;

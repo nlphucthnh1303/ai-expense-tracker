@@ -22,6 +22,14 @@ model User {
   notifications Notification[]
   preference    UserPreference?
   menuItems     MenuItem[]
+  habits        Habit[]
+  habitLogs     HabitLog[]
+
+  ownedBoards      Board[]           @relation("BoardOwner")
+  boardMemberships BoardMember[]
+  assignedTasks    Task[]            @relation("TaskAssignee")
+  createdTasks     Task[]            @relation("TaskCreator")
+  kanbanActivities Activity[]
 }
 
 enum CategoryType {
@@ -226,4 +234,132 @@ model MenuItem {
 
   @@map("menu_items")
 }
+
+model Habit {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  category    String   @default("Other")
+  frequency   String   @default("daily")
+  targetDays  Int      @default(7)
+  color       String   @default("#6366f1")
+  icon        String   @default("🎯")
+  isArchived  Boolean  @default(false)
+  order       Int      @default(0)
+
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  logs        HabitLog[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("habits")
+}
+
+model HabitLog {
+  id            String   @id @default(uuid())
+  habitId       String
+  habit         Habit    @relation(fields: [habitId], references: [id], onDelete: Cascade)
+  completedDate String
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt     DateTime @default(now())
+
+  @@unique([habitId, completedDate])
+  @@map("habit_logs")
+}
+
+model Board {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  color       String?  @default("#2f8159")
+  isPublic    Boolean  @default(false)
+
+  ownerId     String
+  owner       User     @relation("BoardOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+
+  members     BoardMember[]
+  columns     Column[]
+  tasks       Task[]
+  activities  Activity[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("boards")
+}
+
+model BoardMember {
+  id        String   @id @default(uuid())
+  boardId   String
+  board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      String   @default("MEMBER")
+
+  createdAt DateTime @default(now())
+
+  @@unique([boardId, userId])
+  @@map("board_members")
+}
+
+model Column {
+  id        String   @id @default(uuid())
+  boardId   String
+  board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  title     String
+  order     Int      @default(0)
+  color     String?
+
+  tasks     Task[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("columns")
+}
+
+model Task {
+  id          String    @id @default(uuid())
+  boardId     String
+  board       Board     @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  columnId    String
+  column      Column    @relation(fields: [columnId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  priority    String    @default("medium")
+  status      String?
+  dueDate     DateTime?
+  order       Int       @default(0)
+
+  assigneeId  String?
+  assignee    User?     @relation("TaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  creatorId   String?
+  creator     User?     @relation("TaskCreator", fields: [creatorId], references: [id], onDelete: SetNull)
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("tasks")
+}
+
+model Activity {
+  id        String   @id @default(uuid())
+  boardId   String
+  board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action    String
+  details   Json?
+
+  createdAt DateTime @default(now())
+
+  @@map("activities")
+}
+
 
